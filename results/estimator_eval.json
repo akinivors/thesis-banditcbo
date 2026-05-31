@@ -1,0 +1,90 @@
+{
+  "accuracy_summary": {
+    "rare": {
+      "n": 4000,
+      "mae": 0.000992,
+      "mae_pct": 0.0992,
+      "median_rel_err": 0.3215,
+      "mean_ratio": 0.8546,
+      "zone_accuracy": 1.0
+    },
+    "common": {
+      "n": 4000,
+      "mae": 0.005642,
+      "mae_pct": 0.5642,
+      "median_rel_err": 0.0184,
+      "mean_ratio": 1.0184,
+      "zone_accuracy": 1.0
+    },
+    "medium": {
+      "n": 4000,
+      "mae": 0.00681,
+      "mae_pct": 0.681,
+      "median_rel_err": 0.0606,
+      "mean_ratio": 1.0207,
+      "zone_accuracy": 0.8
+    },
+    "overall": {
+      "n": 12000,
+      "mae": 0.004481,
+      "mae_pct": 0.4481,
+      "zone_accuracy": 0.9333
+    }
+  },
+  "cold_vs_warm": {
+    "cold": {
+      "n": 1200,
+      "mae_pct": 0.4594,
+      "zone_accuracy": 0.925,
+      "recall": 0.9939,
+      "pre_pct": 0.44
+    },
+    "warm": {
+      "n": 10800,
+      "mae_pct": 0.4469,
+      "zone_accuracy": 0.9343,
+      "recall": 0.9942,
+      "pre_pct": 0.423
+    }
+  },
+  "oracle_stats": {
+    "medium": {
+      "recall": 0.9915,
+      "pre_pct": 0.4803,
+      "lat_p50_ms": 4.516,
+      "n": 4000
+    },
+    "rare": {
+      "recall": 0.998,
+      "pre_pct": 0.966,
+      "lat_p50_ms": 1.156,
+      "n": 4000
+    },
+    "common": {
+      "recall": 0.9942,
+      "pre_pct": 0.0022,
+      "lat_p50_ms": 2.005,
+      "n": 4000
+    }
+  },
+  "estimator_stats": {
+    "medium": {
+      "recall": 0.9906,
+      "pre_pct": 0.4265,
+      "lat_p50_ms": 3.746,
+      "n": 4000
+    },
+    "common": {
+      "recall": 0.9943,
+      "pre_pct": 0.0107,
+      "lat_p50_ms": 2.104,
+      "n": 4000
+    },
+    "rare": {
+      "recall": 0.9969,
+      "pre_pct": 0.8662,
+      "lat_p50_ms": 1.27,
+      "n": 4000
+    }
+  }
+}

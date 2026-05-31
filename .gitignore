@@ -1,0 +1,36 @@
+# ── Large data files (not tracked — reproduce via pipeline) ─────────────────
+data/meta_Electronics.json
+data/products_100k.jsonl
+data/metadata_671k.csv
+data/electronics_vectors.npy
+data/hnsw_index.bin
+data/ground_truth.json
+
+# Keep data/ dir itself (so git knows it exists)
+!data/.gitkeep
+
+# ── Python artefacts ─────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── OS junk ───────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE / editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/

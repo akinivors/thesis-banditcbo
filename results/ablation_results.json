@@ -1,0 +1,463 @@
+{
+  "guardrail": [
+    {
+      "label": "No guardrails",
+      "sigma_lower": 0.0,
+      "sigma_upper": 1.0,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9932,
+          "recall_p10": 1.0,
+          "pre_pct": 0.473,
+          "lat_p50_ms": 5.54,
+          "sla_pct": 0.955
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9953,
+          "recall_p10": 1.0,
+          "pre_pct": 0.9685,
+          "lat_p50_ms": 1.237,
+          "sla_pct": 0.991
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9946,
+          "recall_p10": 1.0,
+          "pre_pct": 0.008,
+          "lat_p50_ms": 2.277,
+          "sla_pct": 0.9755
+        }
+      }
+    },
+    {
+      "label": "Lower only",
+      "sigma_lower": 0.001,
+      "sigma_upper": 1.0,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9938,
+          "recall_p10": 1.0,
+          "pre_pct": 0.519,
+          "lat_p50_ms": 9.554,
+          "sla_pct": 0.959
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9978,
+          "recall_p10": 1.0,
+          "pre_pct": 0.948,
+          "lat_p50_ms": 1.2,
+          "sla_pct": 0.994
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9946,
+          "recall_p10": 1.0,
+          "pre_pct": 0.005,
+          "lat_p50_ms": 2.55,
+          "sla_pct": 0.9755
+        }
+      }
+    },
+    {
+      "label": "Both (default)",
+      "sigma_lower": 0.001,
+      "sigma_upper": 0.95,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9922,
+          "recall_p10": 1.0,
+          "pre_pct": 0.47,
+          "lat_p50_ms": 5.47,
+          "sla_pct": 0.955
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9977,
+          "recall_p10": 1.0,
+          "pre_pct": 0.898,
+          "lat_p50_ms": 1.324,
+          "sla_pct": 0.991
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9942,
+          "recall_p10": 1.0,
+          "pre_pct": 0.007,
+          "lat_p50_ms": 2.498,
+          "sla_pct": 0.975
+        }
+      }
+    }
+  ],
+  "temperature": [
+    {
+      "tau": 0.01,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.995,
+          "recall_p10": 1.0,
+          "pre_pct": 0.5945,
+          "lat_p50_ms": 9.742,
+          "sla_pct": 0.9665
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 1.0,
+          "recall_p10": 1.0,
+          "pre_pct": 0.997,
+          "lat_p50_ms": 1.199,
+          "sla_pct": 0.9995
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9946,
+          "recall_p10": 1.0,
+          "pre_pct": 0.002,
+          "lat_p50_ms": 2.833,
+          "sla_pct": 0.9755
+        }
+      }
+    },
+    {
+      "tau": 0.05,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9922,
+          "recall_p10": 1.0,
+          "pre_pct": 0.4625,
+          "lat_p50_ms": 6.229,
+          "sla_pct": 0.953
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9988,
+          "recall_p10": 1.0,
+          "pre_pct": 0.971,
+          "lat_p50_ms": 1.2,
+          "sla_pct": 0.9965
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9946,
+          "recall_p10": 1.0,
+          "pre_pct": 0.008,
+          "lat_p50_ms": 2.679,
+          "sla_pct": 0.9755
+        }
+      }
+    },
+    {
+      "tau": 0.1,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9897,
+          "recall_p10": 1.0,
+          "pre_pct": 0.474,
+          "lat_p50_ms": 7.342,
+          "sla_pct": 0.9515
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9939,
+          "recall_p10": 1.0,
+          "pre_pct": 0.8315,
+          "lat_p50_ms": 1.27,
+          "sla_pct": 0.983
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9947,
+          "recall_p10": 1.0,
+          "pre_pct": 0.0285,
+          "lat_p50_ms": 2.745,
+          "sla_pct": 0.9765
+        }
+      }
+    },
+    {
+      "tau": 0.5,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9907,
+          "recall_p10": 1.0,
+          "pre_pct": 0.4905,
+          "lat_p50_ms": 9.976,
+          "sla_pct": 0.9645
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.994,
+          "recall_p10": 1.0,
+          "pre_pct": 0.7325,
+          "lat_p50_ms": 1.96,
+          "sla_pct": 0.9735
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.996,
+          "recall_p10": 1.0,
+          "pre_pct": 0.386,
+          "lat_p50_ms": 5.882,
+          "sla_pct": 0.9855
+        }
+      }
+    }
+  ],
+  "warmup": [
+    {
+      "warmup": 200,
+      "final_phase": 2,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9889,
+          "recall_p10": 1.0,
+          "pre_pct": 0.3285,
+          "lat_p50_ms": 4.58,
+          "sla_pct": 0.942
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9986,
+          "recall_p10": 1.0,
+          "pre_pct": 0.954,
+          "lat_p50_ms": 1.371,
+          "sla_pct": 0.995
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9947,
+          "recall_p10": 1.0,
+          "pre_pct": 0.0065,
+          "lat_p50_ms": 2.794,
+          "sla_pct": 0.976
+        }
+      }
+    },
+    {
+      "warmup": 500,
+      "final_phase": 2,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.995,
+          "recall_p10": 1.0,
+          "pre_pct": 0.6245,
+          "lat_p50_ms": 11.875,
+          "sla_pct": 0.9695
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9993,
+          "recall_p10": 1.0,
+          "pre_pct": 0.9985,
+          "lat_p50_ms": 1.156,
+          "sla_pct": 0.999
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9946,
+          "recall_p10": 1.0,
+          "pre_pct": 0.0065,
+          "lat_p50_ms": 3.363,
+          "sla_pct": 0.9755
+        }
+      }
+    },
+    {
+      "warmup": 2000,
+      "final_phase": 2,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9925,
+          "recall_p10": 1.0,
+          "pre_pct": 0.5715,
+          "lat_p50_ms": 9.779,
+          "sla_pct": 0.963
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9977,
+          "recall_p10": 1.0,
+          "pre_pct": 0.9045,
+          "lat_p50_ms": 1.31,
+          "sla_pct": 0.989
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.995,
+          "recall_p10": 1.0,
+          "pre_pct": 0.006,
+          "lat_p50_ms": 3.135,
+          "sla_pct": 0.976
+        }
+      }
+    },
+    {
+      "warmup": 5000,
+      "final_phase": 2,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.995,
+          "recall_p10": 1.0,
+          "pre_pct": 0.773,
+          "lat_p50_ms": 25.228,
+          "sla_pct": 0.9755
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9997,
+          "recall_p10": 1.0,
+          "pre_pct": 0.996,
+          "lat_p50_ms": 1.136,
+          "sla_pct": 0.9995
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9942,
+          "recall_p10": 1.0,
+          "pre_pct": 0.006,
+          "lat_p50_ms": 3.31,
+          "sla_pct": 0.975
+        }
+      }
+    }
+  ],
+  "lmax": [
+    {
+      "lmax": 50,
+      "lat_reward_range": 1.64,
+      "mean_med_qdelta": 0.1829,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9792,
+          "recall_p10": 1.0,
+          "pre_pct": 0.028,
+          "lat_p50_ms": 2.507,
+          "sla_pct": 0.92
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9995,
+          "recall_p10": 1.0,
+          "pre_pct": 0.995,
+          "lat_p50_ms": 1.256,
+          "sla_pct": 0.999
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9946,
+          "recall_p10": 1.0,
+          "pre_pct": 0.002,
+          "lat_p50_ms": 2.026,
+          "sla_pct": 0.9755
+        }
+      }
+    },
+    {
+      "lmax": 100,
+      "lat_reward_range": 0.82,
+      "mean_med_qdelta": 0.1051,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9807,
+          "recall_p10": 1.0,
+          "pre_pct": 0.079,
+          "lat_p50_ms": 2.558,
+          "sla_pct": 0.924
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.999,
+          "recall_p10": 1.0,
+          "pre_pct": 0.952,
+          "lat_p50_ms": 1.271,
+          "sla_pct": 0.9965
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9946,
+          "recall_p10": 1.0,
+          "pre_pct": 0.002,
+          "lat_p50_ms": 2.021,
+          "sla_pct": 0.9755
+        }
+      }
+    },
+    {
+      "lmax": 200,
+      "lat_reward_range": 0.41,
+      "mean_med_qdelta": 0.0864,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9899,
+          "recall_p10": 1.0,
+          "pre_pct": 0.319,
+          "lat_p50_ms": 3.049,
+          "sla_pct": 0.945
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9995,
+          "recall_p10": 1.0,
+          "pre_pct": 0.985,
+          "lat_p50_ms": 1.161,
+          "sla_pct": 0.9985
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9942,
+          "recall_p10": 1.0,
+          "pre_pct": 0.0025,
+          "lat_p50_ms": 2.043,
+          "sla_pct": 0.975
+        }
+      }
+    },
+    {
+      "lmax": 500,
+      "lat_reward_range": 0.164,
+      "mean_med_qdelta": 0.0195,
+      "zones": {
+        "medium": {
+          "n": 2000,
+          "recall": 0.9932,
+          "recall_p10": 1.0,
+          "pre_pct": 0.488,
+          "lat_p50_ms": 5.646,
+          "sla_pct": 0.9575
+        },
+        "rare": {
+          "n": 2000,
+          "recall": 0.9984,
+          "recall_p10": 1.0,
+          "pre_pct": 0.927,
+          "lat_p50_ms": 1.213,
+          "sla_pct": 0.992
+        },
+        "common": {
+          "n": 2000,
+          "recall": 0.9942,
+          "recall_p10": 1.0,
+          "pre_pct": 0.011,
+          "lat_p50_ms": 2.202,
+          "sla_pct": 0.975
+        }
+      }
+    }
+  ]
+}

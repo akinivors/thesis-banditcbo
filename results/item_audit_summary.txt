@@ -1,0 +1,376 @@
+================================================================================
+ITEM-LEVEL AUDIT SUMMARY
+================================================================================
+
+Strategy                      Recall   p50 ms    Filter Violations   Mean sim
+--------------------------------------------------------------------------------
+pre_filter                    1.0000      42.52                   0  0.7807
+post_filter                   0.9100       2.27                   0  0.8185
+bitmap                        0.9967       0.98                   0  0.7807
+bandit_softmax                1.0000       4.88                   0  0.7807
+bandit_epsilon_greedy         1.0000       7.10                   0  0.7807
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #00  zone=rare    sel=0.002%  filter=brand='FreeTalk'  n_cands=12
+  Query: FreeTalk Talk-5204 Mono Headset with USB and Microphone - Black
+         brand=FreeTalk  cat=Computers
+  True neighbors: sim_rank1=0.8395  sim_rank10=0.5296  drop=0.3099  mean=0.6725
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.07           0    0.5296    0.6725  arm=─  missed=[none]
+  post_filter                   0.9000    42.72           0    0.5740    0.6884  arm=─  missed=[#10(FreeTalk Conference )]
+  bitmap                        1.0000   862.75           0    0.5296    0.6725  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.06           0    0.5296    0.6725  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.01           0    0.5296    0.6725  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #01  zone=rare    sel=0.002%  filter=brand='xcivi'  n_cands=13
+  Query: Xcivi PU Leather Folio Cover for Boogie Board Jot 8.5-inch LCD Writing
+         brand=xcivi  cat=Computers
+  True neighbors: sim_rank1=1.0000  sim_rank10=0.6887  drop=0.3113  mean=0.7679
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.01           0    0.6887    0.7679  arm=─  missed=[none]
+  post_filter                   1.0000     5.64           0    0.6887    0.7679  arm=─  missed=[none]
+  bitmap                        1.0000   512.23           0    0.6887    0.7679  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.05           0    0.6887    0.7679  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.01           0    0.6887    0.7679  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #02  zone=rare    sel=0.002%  filter=brand='Hensel'  n_cands=14
+  Query: Hensel UV Coated Flashtube for Integra 250, 500 Monolights
+         brand=Hensel  cat=Camera & Photo
+  True neighbors: sim_rank1=1.0000  sim_rank10=0.4362  drop=0.5638  mean=0.5872
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.02           0    0.4362    0.5872  arm=─  missed=[none]
+  post_filter                   1.0000     6.37           0    0.4362    0.5872  arm=─  missed=[none]
+  bitmap                        1.0000   512.51           0    0.4362    0.5872  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.03           0    0.4362    0.5872  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.01           0    0.4362    0.5872  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #03  zone=rare    sel=0.007%  filter=brand='Superbat'  n_cands=46
+  Query: Superbat 4G LTE Rubber Duck Antenna with SMA Male Connector &amp; SMA 
+         brand=Superbat  cat=All Electronics
+  True neighbors: sim_rank1=0.8104  sim_rank10=0.7296  drop=0.0808  mean=0.7633
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.03           0    0.7296    0.7633  arm=─  missed=[none]
+  post_filter                   1.0000     5.20           0    0.7296    0.7633  arm=─  missed=[none]
+  bitmap                        1.0000   516.50           0    0.7296    0.7633  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.07           0    0.7296    0.7633  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.04           0    0.7296    0.7633  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #04  zone=rare    sel=0.002%  filter=brand='SailsON Electronics'  n_cands=12
+  Query: SailsON Electronics Portable Fan, Mini USB Rechargeable 3 Speed Tablet
+         brand=SailsON Electronics  cat=Cell Phones & Accessories
+  True neighbors: sim_rank1=1.0000  sim_rank10=0.2563  drop=0.7437  mean=0.4511
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.02           0    0.2563    0.4511  arm=─  missed=[none]
+  post_filter                   0.1000     3.87           0    1.0000    1.0000  arm=─  missed=[#2(SailsON Electronics ), #3(Outdoor Speakers, Sa), #4(SailsON Mini Portabl)]
+  bitmap                        1.0000   512.73           0    0.2563    0.4511  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.03           0    0.2563    0.4511  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.01           0    0.2563    0.4511  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #05  zone=rare    sel=0.003%  filter=brand='Power Gear'  n_cands=18
+  Query: Power Gear Extension Cord Cover, Flexible Wire Cover for Floor or Wall
+         brand=Power Gear  cat=Tools & Home Improvement
+  True neighbors: sim_rank1=0.9479  sim_rank10=0.5201  drop=0.4279  mean=0.6265
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.03           0    0.5201    0.6265  arm=─  missed=[none]
+  post_filter                   1.0000     6.83           0    0.5201    0.6265  arm=─  missed=[none]
+  bitmap                        1.0000   519.90           0    0.5201    0.6265  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.03           0    0.5201    0.6265  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.01           0    0.5201    0.6265  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #06  zone=rare    sel=0.002%  filter=brand='Digipartspower'  n_cands=14
+  Query: Digipartspower Compatible Replacement AC Adapter for Kurzweil PC88 PP9
+         brand=Digipartspower  cat=Home Audio & Theater
+  True neighbors: sim_rank1=0.7550  sim_rank10=0.6595  drop=0.0955  mean=0.7028
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.02           0    0.6595    0.7028  arm=─  missed=[none]
+  post_filter                   1.0000     6.56           0    0.6595    0.7028  arm=─  missed=[none]
+  bitmap                        1.0000   513.14           0    0.6595    0.7028  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.03           0    0.6595    0.7028  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.01           0    0.6595    0.7028  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #07  zone=rare    sel=0.005%  filter=brand='Charm & Magic'  n_cands=32
+  Query: Charm &amp;Magic Professional Cleaning Set for DSLR Cameras and Sensit
+         brand=Charm & Magic  cat=Camera & Photo
+  True neighbors: sim_rank1=0.9487  sim_rank10=0.4439  drop=0.5048  mean=0.5592
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.03           0    0.4439    0.5592  arm=─  missed=[none]
+  post_filter                   0.3000     5.00           0    0.6416    0.7622  arm=─  missed=[#4(Charm &amp; Magic La), #5(Charm &amp; Magic Sm), #6(Charm &amp; Magic Me)]
+  bitmap                        1.0000   510.89           0    0.4439    0.5592  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.03           0    0.4439    0.5592  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.01           0    0.4439    0.5592  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #08  zone=rare    sel=0.005%  filter=brand='Hertz'  n_cands=31
+  Query: Hertz MP 70.3 Pro 100W Max 4-Ohm 3&quot; Car Audio Component Midrange 
+         brand=Hertz  cat=All Electronics
+  True neighbors: sim_rank1=0.8076  sim_rank10=0.7018  drop=0.1058  mean=0.7425
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.02           0    0.7018    0.7425  arm=─  missed=[none]
+  post_filter                   1.0000     4.72           0    0.7018    0.7425  arm=─  missed=[none]
+  bitmap                        1.0000   509.28           0    0.7018    0.7425  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.06           0    0.7018    0.7425  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.01           0    0.7018    0.7425  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #09  zone=rare    sel=0.010%  filter=brand='OBCON'  n_cands=68
+  Query: RT/OBCON - 2013 Chevy Silverado and GM Sierra 1500 Crew Cab Dual 12&qu
+         brand=OBCON  cat=Car Electronics
+  True neighbors: sim_rank1=0.9988  sim_rank10=0.7712  drop=0.2275  mean=0.8616
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     0.05           0    0.7712    0.8616  arm=─  missed=[none]
+  post_filter                   1.0000     3.44           0    0.7712    0.8616  arm=─  missed=[none]
+  bitmap                        1.0000   516.90           0    0.7712    0.8616  arm=─  missed=[none]
+  bandit_softmax                1.0000     0.06           0    0.7712    0.8616  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     0.02           0    0.7712    0.8616  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #10  zone=medium  sel=3.162%  filter=main_cat='Car Electronics'  n_cands=21,240
+  Query: Dell Venue 11 Pro Ultrabook/Tablet - 10.8' - In-plane Switching (IPS) 
+         brand=Dell  cat=Car Electronics
+  True neighbors: sim_rank1=0.4880  sim_rank10=0.4271  drop=0.0609  mean=0.4530
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    20.43           0    0.4271    0.4530  arm=─  missed=[none]
+  post_filter                   0.0000     3.54           0    0.0000    0.0000  arm=─  missed=[#1(AXESS TA2504-7BK 7&q), #2(Welcomeuni Wireless ), #3(MSI NB C2D 2.2G,4G,3)]
+  bitmap                        1.0000    81.35           0    0.4271    0.4530  arm=─  missed=[none]
+  bandit_softmax                1.0000    13.06           0    0.4271    0.4530  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000    10.72           0    0.4271    0.4530  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #11  zone=medium  sel=3.162%  filter=main_cat='Car Electronics'  n_cands=21,240
+  Query: Boss Audio MRWT69W 6x9&quot; 1100W 4-Way Marine Waker Tower Waterproof
+         brand=BOSS Audio Systems  cat=Car Electronics
+  True neighbors: sim_rank1=0.8642  sim_rank10=0.8053  drop=0.0588  mean=0.8306
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     9.93           0    0.8053    0.8306  arm=─  missed=[none]
+  post_filter                   1.0000     3.28           0    0.8053    0.8306  arm=─  missed=[none]
+  bitmap                        1.0000     0.98           0    0.8053    0.8306  arm=─  missed=[none]
+  bandit_softmax                1.0000     3.63           0    0.8053    0.8306  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000     3.50           0    0.8053    0.8306  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #12  zone=medium  sel=3.162%  filter=main_cat='Car Electronics'  n_cands=21,240
+  Query: PYLE PLTAB12 12-Inch 800 Watt Amplified Subwoofer Tube
+         brand=Pyle  cat=Car Electronics
+  True neighbors: sim_rank1=0.9843  sim_rank10=0.8708  drop=0.1135  mean=0.9300
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     9.51           0    0.8708    0.9300  arm=─  missed=[none]
+  post_filter                   1.0000     3.81           0    0.8708    0.9300  arm=─  missed=[none]
+  bitmap                        1.0000     1.10           0    0.8708    0.9300  arm=─  missed=[none]
+  bandit_softmax                1.0000     4.19           0    0.8708    0.9300  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000     3.93           0    0.8708    0.9300  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #13  zone=medium  sel=3.162%  filter=main_cat='Car Electronics'  n_cands=21,240
+  Query: CAIRUTE&reg; Universal Waterproof High Definition Color CCD Car Rear V
+         brand=CAIRUTE  cat=Car Electronics
+  True neighbors: sim_rank1=0.9825  sim_rank10=0.8745  drop=0.1079  mean=0.9005
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000     9.51           0    0.8745    0.9005  arm=─  missed=[none]
+  post_filter                   1.0000     2.27           0    0.8745    0.9005  arm=─  missed=[none]
+  bitmap                        1.0000     0.44           0    0.8745    0.9005  arm=─  missed=[none]
+  bandit_softmax                1.0000     2.48           0    0.8745    0.9005  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000    10.82           0    0.8745    0.9005  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #14  zone=medium  sel=16.925%  filter=main_cat='All Electronics'  n_cands=113,690
+  Query: TechCare &quot;Ever Ready&quot; Protective Leather Camera Case Bag for
+         brand=TechCare  cat=All Electronics
+  True neighbors: sim_rank1=0.9119  sim_rank10=0.8451  drop=0.0669  mean=0.8752
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    84.77           0    0.8451    0.8752  arm=─  missed=[none]
+  post_filter                   1.0000     1.81           0    0.8451    0.8752  arm=─  missed=[none]
+  bitmap                        1.0000     0.66           0    0.8451    0.8752  arm=─  missed=[none]
+  bandit_softmax                1.0000     4.80           0    0.8451    0.8752  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000     4.50           0    0.8451    0.8752  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #15  zone=medium  sel=16.925%  filter=main_cat='All Electronics'  n_cands=113,690
+  Query: Pico Projector for iPhone 5 5s, DLP Technology, 640 x 480P, 50 Lumens,
+         brand=iKEEK  cat=All Electronics
+  True neighbors: sim_rank1=0.8033  sim_rank10=0.7600  drop=0.0433  mean=0.7777
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    48.37           0    0.7600    0.7777  arm=─  missed=[none]
+  post_filter                   1.0000     1.40           0    0.7600    0.7777  arm=─  missed=[none]
+  bitmap                        1.0000     0.56           0    0.7600    0.7777  arm=─  missed=[none]
+  bandit_softmax                1.0000     4.40           0    0.7600    0.7777  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000    54.12           0    0.7600    0.7777  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #16  zone=medium  sel=16.925%  filter=main_cat='All Electronics'  n_cands=113,690
+  Query: Panasonic TC-P65V10 65-Inch 1080p Plasma HDTV (2009 Model)
+         brand=Panasonic  cat=All Electronics
+  True neighbors: sim_rank1=0.8839  sim_rank10=0.8478  drop=0.0361  mean=0.8632
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    48.38           0    0.8478    0.8632  arm=─  missed=[none]
+  post_filter                   1.0000     1.87           0    0.8478    0.8632  arm=─  missed=[none]
+  bitmap                        1.0000     0.58           0    0.8478    0.8632  arm=─  missed=[none]
+  bandit_softmax                1.0000    54.44           0    0.8478    0.8632  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     4.90           0    0.8478    0.8632  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #17  zone=medium  sel=16.925%  filter=main_cat='All Electronics'  n_cands=113,690
+  Query: Eforbest 1080P Full HD Multi-Media Player 1080P-TVBOX USB HDMI SD/MMC 
+         brand=EFORBEST  cat=All Electronics
+  True neighbors: sim_rank1=0.8758  sim_rank10=0.8315  drop=0.0442  mean=0.8588
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    48.37           0    0.8315    0.8588  arm=─  missed=[none]
+  post_filter                   1.0000     2.18           0    0.8315    0.8588  arm=─  missed=[none]
+  bitmap                        1.0000     0.77           0    0.8315    0.8588  arm=─  missed=[none]
+  bandit_softmax                1.0000     4.88           0    0.8315    0.8588  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000    53.81           0    0.8315    0.8588  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #18  zone=medium  sel=14.630%  filter=main_cat='Home Audio & Theater'  n_cands=98,275
+  Query: ChargerCity 10&rdquo; inch SiriusXM Radio 5 Volt USB Power Cable for O
+         brand=ChargerCity  cat=Home Audio & Theater
+  True neighbors: sim_rank1=0.7843  sim_rank10=0.6983  drop=0.0860  mean=0.7298
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    42.48           0    0.6983    0.7298  arm=─  missed=[none]
+  post_filter                   1.0000     3.08           0    0.6983    0.7298  arm=─  missed=[none]
+  bitmap                        1.0000     4.18           0    0.6983    0.7298  arm=─  missed=[none]
+  bandit_softmax                1.0000     5.57           0    0.6983    0.7298  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000    47.25           0    0.6983    0.7298  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #19  zone=medium  sel=14.630%  filter=main_cat='Home Audio & Theater'  n_cands=98,275
+  Query: Peerless ONE-TP-S OneMount Expandable Tilt Wall Mount for 23&quot; to 
+         brand=Peerless  cat=Home Audio & Theater
+  True neighbors: sim_rank1=0.9947  sim_rank10=0.8615  drop=0.1332  mean=0.8840
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    42.52           0    0.8615    0.8840  arm=─  missed=[none]
+  post_filter                   1.0000     1.73           0    0.8615    0.8840  arm=─  missed=[none]
+  bitmap                        1.0000     0.63           0    0.8615    0.8840  arm=─  missed=[none]
+  bandit_softmax                1.0000    47.77           0    0.8615    0.8840  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000    47.46           0    0.8615    0.8840  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #20  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: ASUS STRIX GeForce GTX 960 Overclocked 4 GB DDR5 128-bit DisplayPort H
+         brand=Asus  cat=Computers
+  True neighbors: sim_rank1=0.8809  sim_rank10=0.6784  drop=0.2025  mean=0.7376
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    89.56           0    0.6784    0.7376  arm=─  missed=[none]
+  post_filter                   1.0000     1.79           0    0.6784    0.7376  arm=─  missed=[none]
+  bitmap                        1.0000     0.82           0    0.6784    0.7376  arm=─  missed=[none]
+  bandit_softmax                1.0000     8.35           0    0.6784    0.7376  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000     7.16           0    0.6784    0.7376  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #21  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: 32GB Nikon D300 Memory Card
+         brand=Bestsellinc  cat=Computers
+  True neighbors: sim_rank1=0.8049  sim_rank10=0.7190  drop=0.0859  mean=0.7467
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    78.05           0    0.7190    0.7467  arm=─  missed=[none]
+  post_filter                   1.0000     2.03           0    0.7190    0.7467  arm=─  missed=[none]
+  bitmap                        1.0000     1.02           0    0.7190    0.7467  arm=─  missed=[none]
+  bandit_softmax                1.0000     8.01           0    0.7190    0.7467  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000     7.38           0    0.7190    0.7467  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #22  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: Sinbad Lychee pattern leather stand Cover Case Red color for Samsung G
+         brand=Sinbad  cat=Computers
+  True neighbors: sim_rank1=0.8774  sim_rank10=0.8604  drop=0.0170  mean=0.8652
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    77.65           0    0.8604    0.8652  arm=─  missed=[none]
+  post_filter                   1.0000     2.02           0    0.8604    0.8652  arm=─  missed=[none]
+  bitmap                        1.0000     0.98           0    0.8604    0.8652  arm=─  missed=[none]
+  bandit_softmax                1.0000    89.58           0    0.8604    0.8652  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000    89.40           0    0.8604    0.8652  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #23  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: A-TECH 4GB KIT (4 x 1GB) For Dell Inspiron 518 519 530 530s 531 531s 5
+         brand=A-TECH  cat=Computers
+  True neighbors: sim_rank1=0.9864  sim_rank10=0.9569  drop=0.0295  mean=0.9725
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    77.07           0    0.9569    0.9725  arm=─  missed=[none]
+  post_filter                   1.0000     1.11           0    0.9569    0.9725  arm=─  missed=[none]
+  bitmap                        1.0000     0.31           0    0.9569    0.9725  arm=─  missed=[none]
+  bandit_softmax                1.0000     7.28           0    0.9569    0.9725  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000   100.16           0    0.9569    0.9725  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #24  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: CAT6 25 PACK LOT 110 PUNCHDOWN 8P8C BLUE KEYSTONE JACK ETHERNET NETWOR
+         brand=LOGICO  cat=Computers
+  True neighbors: sim_rank1=0.9945  sim_rank10=0.8572  drop=0.1372  mean=0.9157
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    77.14           0    0.8572    0.9157  arm=─  missed=[none]
+  post_filter                   1.0000     1.80           0    0.8572    0.9157  arm=─  missed=[none]
+  bitmap                        1.0000     0.82           0    0.8572    0.9157  arm=─  missed=[none]
+  bandit_softmax                1.0000    90.38           0    0.8572    0.9157  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000    88.81           0    0.8572    0.9157  arm=pre  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #25  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: Coolgo New Laptop Battery for for HP G60-445DX G60-120US G60-635DX G60
+         brand=Cool on the Go  cat=Computers
+  True neighbors: sim_rank1=0.9369  sim_rank10=0.8633  drop=0.0736  mean=0.9023
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    81.88           0    0.8633    0.9023  arm=─  missed=[none]
+  post_filter                   1.0000     1.36           0    0.8633    0.9023  arm=─  missed=[none]
+  bitmap                        1.0000     0.50           0    0.8633    0.9023  arm=─  missed=[none]
+  bandit_softmax                1.0000    89.94           0    0.8633    0.9023  arm=pre  missed=[none]
+  bandit_epsilon_greedy         1.0000     7.12           0    0.8633    0.9023  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #26  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: Professional Ultra SanDisk 32GB MicroSDHC Card for LG Optimus F3 Smart
+         brand=SanDisk  cat=Computers
+  True neighbors: sim_rank1=0.9891  sim_rank10=0.9274  drop=0.0617  mean=0.9477
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    78.41           0    0.9274    0.9477  arm=─  missed=[none]
+  post_filter                   1.0000     1.42           0    0.9274    0.9477  arm=─  missed=[none]
+  bitmap                        1.0000     0.35           0    0.9274    0.9477  arm=─  missed=[none]
+  bandit_softmax                1.0000     7.46           0    0.9274    0.9477  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000     6.73           0    0.9274    0.9477  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #27  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: 2GB RAM Memory for EMachines EL1352G-41w (DDR3-10600 - Non-ECC) - Desk
+         brand=Offtek  cat=Computers
+  True neighbors: sim_rank1=0.9725  sim_rank10=0.8949  drop=0.0775  mean=0.9314
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    81.46           0    0.8949    0.9314  arm=─  missed=[none]
+  post_filter                   1.0000     1.78           0    0.8949    0.9314  arm=─  missed=[none]
+  bitmap                        1.0000     0.60           0    0.8949    0.9314  arm=─  missed=[none]
+  bandit_softmax                1.0000     7.45           0    0.8949    0.9314  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000     7.81           0    0.8949    0.9314  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #28  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: Horizontal Dock for 15-inch MacBook Pro with Retina Display by Henge D
+         brand=Henge Docks  cat=Computers
+  True neighbors: sim_rank1=0.8094  sim_rank10=0.6808  drop=0.1286  mean=0.7324
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    83.22           0    0.6808    0.7324  arm=─  missed=[none]
+  post_filter                   1.0000     1.86           0    0.6808    0.7324  arm=─  missed=[none]
+  bitmap                        1.0000     0.65           0    0.6808    0.7324  arm=─  missed=[none]
+  bandit_softmax                1.0000     7.30           0    0.6808    0.7324  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000     7.10           0    0.6808    0.7324  arm=post  missed=[none]
+
+────────────────────────────────────────────────────────────────────────────────
+Audit #29  zone=common  sel=30.686%  filter=main_cat='Computers'  n_cands=206,131
+  Query: HP F70 Flat Panel 17&quot; LCD Monitor
+         brand=HP  cat=Computers
+  True neighbors: sim_rank1=1.0000  sim_rank10=0.7945  drop=0.2055  mean=0.8325
+  Strategy                      Recall   ms       Violations  sim min   sim mean  Missed neighbors
+  pre_filter                    1.0000    79.01           0    0.7945    0.8325  arm=─  missed=[none]
+  post_filter                   1.0000     2.22           0    0.7945    0.8325  arm=─  missed=[none]
+  bitmap                        0.9000     0.86           0    0.7945    0.8325  arm=─  missed=[#10(HP F50 15&quot; LCD )]
+  bandit_softmax                1.0000     8.05           0    0.7945    0.8325  arm=post  missed=[none]
+  bandit_epsilon_greedy         1.0000    92.30           0    0.7945    0.8325  arm=pre  missed=[none]
+
+================================================================================
+Audit complete. 30 queries × 5 strategies = 150 result sets.
+Full item-level details: /Users/akinakdogan/Desktop/bandit_cbo/results/item_audit.json
+================================================================================
