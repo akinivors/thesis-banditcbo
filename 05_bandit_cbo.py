@@ -19,7 +19,7 @@ import time
 import math
 import threading
 import numpy as np
-import hnswlib
+import faiss
 from pathlib import Path
 from typing import Literal
 from tqdm import tqdm
@@ -28,7 +28,7 @@ from collections import defaultdict
 from config import (
     EMBEDDINGS_NPY, METADATA_CSV, GROUND_TRUTH,
     HNSW_INDEX, BANDIT_RESULTS, RESULTS_DIR, DATA_DIR,
-    K, EMBEDDING_DIM, HNSW_SPACE, HNSW_EF_SEARCH,
+    K, EMBEDDING_DIM, HNSW_SPACE,
     # Bandit-CBO hyperparameters
     M_MAX_NODE_VISITS, W_MAX_MS,
     N_WARMUP, BUCKET_WIDTH_PHASE1, BUCKET_WIDTH_BATTLE,
@@ -39,11 +39,10 @@ from config import (
 )
 import importlib
 _baselines = importlib.import_module("04_baselines")
-build_hnsw_index = _baselines.build_hnsw_index
-post_filter      = _baselines.post_filter
-pre_filter       = _baselines.pre_filter
-bitmap_filter    = _baselines.bitmap_filter
-recall_at_k      = _baselines.recall_at_k
+build_hnsw_index  = _baselines.build_hnsw_index
+post_filter       = _baselines.post_filter
+bitmap_pre_filter = _baselines.bitmap_pre_filter
+recall_at_k       = _baselines.recall_at_k
 
 import pandas as pd
 
@@ -467,7 +466,7 @@ class BanditCBORunner:
     def __init__(
         self,
         embeddings: np.ndarray,
-        index: hnswlib.Index,
+        index,
         N: int,
         mode: Literal["softmax", "epsilon_greedy"] = "softmax",
     ):
@@ -509,11 +508,11 @@ class BanditCBORunner:
 
         # Execution
         if arm == "pre":
-            retrieved, latency = pre_filter(
-                self.embeddings, query_vec, candidate_idxs, k)
+            retrieved, latency = bitmap_pre_filter(
+                self.index, query_vec, candidate_idxs, k, selectivity)
         else:
             retrieved, latency = post_filter(
-                self.index, query_vec, candidate_set, k, HNSW_EF_SEARCH)
+                self.index, query_vec, candidate_set, k, selectivity)
 
         return {
             "arm":         arm,

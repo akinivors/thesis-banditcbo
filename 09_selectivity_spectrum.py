@@ -3,13 +3,17 @@
 
 What it does:
     Sweeps filter selectivity from 0.1% to 30% and measures, at each point:
-      • pre_filter  : exact kNN on filtered subset          — recall=1.0, O(|cand|)
-      • post_filter : HNSW search then filter               — fast, recall degrades
-      • bandit_cbo  : learned routing (after warm training) — best of both
+      • bitmap_pre_filter : HNSW search with FAISS IDSelectorBitmap C-level mask
+                            — constrained to candidate nodes, approximate, HNSW-based
+      • post_filter       : HNSW search then filter — fast, recall degrades at low sel
+      • bandit_cbo        : learned routing (after warm training) — best of both
 
-    Produces the "crossover plot": the selectivity value at which pre-filter
+    Produces the "crossover plot": the selectivity value at which bitmap-pre-filter
     latency overtakes post-filter latency, and the corresponding recall drop
     that post-filter suffers at low selectivity.
+
+    Both strategies use the same FAISS IndexHNSWFlat, making the comparison
+    methodologically symmetric (filter-in-graph vs filter-after-graph).
 
     This is the primary thesis visualization that motivates the bandit.
 
@@ -17,7 +21,7 @@ Run:
     python 09_selectivity_spectrum.py
 
 Prerequisites:
-    01 → 05 must have run. Uses embeddings, HNSW index, and existing ground truth.
+    01 → 05 must have run. Uses embeddings, FAISS HNSW index, and existing ground truth.
 
 Output:
     results/selectivity_spectrum.json    — raw numbers
@@ -28,7 +32,7 @@ import json
 import time
 import numpy as np
 import pandas as pd
-import hnswlib
+import faiss
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -39,7 +43,7 @@ from collections import defaultdict
 from config import (
     EMBEDDINGS_NPY, METADATA_CSV, GROUND_TRUTH, HNSW_INDEX,
     RESULTS_DIR, PLOTS_DIR, DATA_DIR,
-    K, HNSW_EF_SEARCH, RANDOM_SEED,
+    K, EF_QUALITY, EF_MAX, RANDOM_SEED,
     SELECTIVITY_SWEEP,
     SELECTIVITY_RARE_MAX, SELECTIVITY_MEDIUM_MAX,
 )
@@ -55,30 +59,53 @@ RANDOM_SEED_SPEC    = RANDOM_SEED + 99
 np.random.seed(RANDOM_SEED_SPEC)
 
 
+# ── FAISS helpers ─────────────────────────────────────────────────────────────
+
+def _compute_ef(selectivity: float, k: int) -> int:
+    """Inflated efSearch: max(EF_QUALITY, ceil(3k/sel)), capped at EF_MAX."""
+    sel = max(selectivity, 1e-6)
+    return min(max(EF_QUALITY, int(3.0 * k / sel)), EF_MAX)
+
+
+def _build_bitmap(candidate_idxs: np.ndarray, N: int) -> np.ndarray:
+    """LSB-first byte-packed bitmap matching FAISS IDSelectorBitmap convention."""
+    bool_mask = np.zeros(N, dtype=np.uint8)
+    bool_mask[candidate_idxs] = 1
+    return np.packbits(bool_mask, bitorder='little')
+
+
 # ── Strategy implementations ──────────────────────────────────────────────────
 
-def run_pre_filter(embeddings, query_vec, cand_idxs, k):
+def run_bitmap_pre_filter(index, query_vec, cand_idxs, k, selectivity):
+    """HNSW + FAISS IDSelectorBitmap — filter-in-graph, C-level, no Python callbacks."""
+    N = index.ntotal
+    bm = _build_bitmap(cand_idxs, N)
+    sel_obj = faiss.IDSelectorBitmap(N, faiss.swig_ptr(bm))
+    ef = _compute_ef(selectivity, k)
+    params = faiss.SearchParametersHNSW()
+    params.efSearch = ef
+    params.sel = sel_obj
+    qv = np.ascontiguousarray(query_vec.reshape(1, -1).astype(np.float32))
     t0 = time.perf_counter()
-    cand_vecs = embeddings[cand_idxs]
-    sims      = cand_vecs @ query_vec
-    if len(cand_idxs) <= k:
-        order = np.argsort(-sims)
-    else:
-        order = np.argpartition(-sims, k)[:k]
-        order = order[np.argsort(-sims[order])]
-    retrieved = cand_idxs[order].tolist()
-    latency   = (time.perf_counter() - t0) * 1000.0
-    return retrieved, latency
+    D, I = index.search(qv, k, params=params)
+    t1 = time.perf_counter()
+    retrieved = [int(i) for i in I[0] if i >= 0]
+    return retrieved, (t1 - t0) * 1000.0
 
 
-def run_post_filter(index, query_vec, cand_set, k, ef):
-    t0    = time.perf_counter()
-    n_req = min(ef, index.get_current_count())
-    labels, _ = index.knn_query(query_vec.reshape(1, -1), k=n_req)
-    labels = labels[0]
-    retrieved = [int(lbl) for lbl in labels if int(lbl) in cand_set][:k]
-    latency   = (time.perf_counter() - t0) * 1000.0
-    return retrieved, latency
+def run_post_filter(index, query_vec, cand_set, k, selectivity):
+    """HNSW unrestricted, keep only results in cand_set."""
+    N = index.ntotal
+    sel = len(cand_set) / N if N > 0 else max(selectivity, 1e-6)
+    ef = _compute_ef(sel, k)
+    params = faiss.SearchParametersHNSW()
+    params.efSearch = ef
+    qv = np.ascontiguousarray(query_vec.reshape(1, -1).astype(np.float32))
+    t0 = time.perf_counter()
+    D, I = index.search(qv, min(ef, N), params=params)
+    t1 = time.perf_counter()
+    retrieved = [int(i) for i in I[0] if i >= 0 and int(i) in cand_set][:k]
+    return retrieved, (t1 - t0) * 1000.0
 
 
 def recall_at_k(retrieved, true_neighbors, k):
@@ -185,11 +212,9 @@ def main():
     existing_query_idxs = set(q["query_idx"] for q in gt_queries)
     print(f"  {len(gt_queries)} queries  |  {len(set(q['selectivity'] for q in gt_queries))} distinct selectivities")
 
-    print("Loading HNSW index ...")
-    index = hnswlib.Index(space="cosine", dim=embeddings.shape[1])
-    index.load_index(str(HNSW_INDEX), max_elements=N)
-    index.set_ef(HNSW_EF_SEARCH)
-    print(f"  Index loaded. Elements: {N:,}")
+    print("Loading FAISS HNSW index ...")
+    index = faiss.read_index(str(HNSW_INDEX))
+    print(f"  Index loaded. ntotal={index.ntotal:,}")
 
     # ── Build GT selectivity bins ──────────────────────────────────────────────
     # Group GT queries by their actual selectivity value.
@@ -248,13 +273,15 @@ def main():
             query_vec   = embeddings[query_idx_q].astype(np.float32)
             cand_set    = set(cand_idxs.tolist())
 
-            # Pre-filter
-            ret_pre, lat_pre = run_pre_filter(embeddings, query_vec, cand_idxs, K)
+            q_sel = q.get("selectivity", len(cand_idxs) / N)
+
+            # Bitmap pre-filter (FAISS IDSelectorBitmap, filter-in-graph)
+            ret_pre, lat_pre = run_bitmap_pre_filter(index, query_vec, cand_idxs, K, q_sel)
             pre_latencies.append(lat_pre)
             pre_recalls.append(recall_at_k(ret_pre, true_nbrs, K))
 
-            # Post-filter
-            ret_post, lat_post = run_post_filter(index, query_vec, cand_set, K, HNSW_EF_SEARCH)
+            # Post-filter (HNSW unrestricted, filter-after-graph)
+            ret_post, lat_post = run_post_filter(index, query_vec, cand_set, K, q_sel)
             post_latencies.append(lat_post)
             post_recalls.append(recall_at_k(ret_post, true_nbrs, K))
 
@@ -322,7 +349,8 @@ def main():
     output = {
         "crossover_selectivity": round(crossover_sel, 4) if crossover_sel else None,
         "n_queries_per_point":   N_QUERIES_PER_POINT,
-        "ef_search":             HNSW_EF_SEARCH,
+        "ef_quality":            EF_QUALITY,
+        "ef_max":                EF_MAX,
         "records":               records,
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -342,7 +370,7 @@ def main():
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
 
     # ── Top panel: latency ────────────────────────────────────────────────────
-    ax1.plot(sels, pre_lats,  "o-", color="#2196F3", lw=2, ms=6, label="Pre-filter (p50)")
+    ax1.plot(sels, pre_lats,  "o-", color="#2196F3", lw=2, ms=6, label="Bitmap Pre-filter (p50)")
     ax1.plot(sels, post_lats, "s-", color="#F44336", lw=2, ms=6, label="Post-filter (p50)")
 
     # Shade zone boundaries
@@ -361,7 +389,7 @@ def main():
                  fontsize=9, va="bottom", color="black")
 
     ax1.set_ylabel("Latency p50 (ms)", fontsize=11)
-    ax1.set_title("Pre-filter vs Post-filter: Latency & Recall vs Selectivity",
+    ax1.set_title("Bitmap Pre-filter vs Post-filter: Latency & Recall vs Selectivity",
                   fontsize=13, fontweight="bold")
     ax1.legend(loc="upper left", fontsize=9, ncol=2)
     ax1.set_yscale("log")
@@ -369,7 +397,7 @@ def main():
     ax1.grid(True, which="both", alpha=0.3)
 
     # ── Bottom panel: recall ──────────────────────────────────────────────────
-    ax2.plot(sels, pre_recs,  "o-", color="#2196F3", lw=2, ms=6, label="Pre-filter recall@10")
+    ax2.plot(sels, pre_recs,  "o-", color="#2196F3", lw=2, ms=6, label="Bitmap Pre-filter recall@10")
     ax2.plot(sels, post_recs, "s-", color="#F44336", lw=2, ms=6, label="Post-filter recall@10")
 
     ax2.axvspan(0, SELECTIVITY_RARE_MAX * 100,   alpha=0.07, color="#FF9800")

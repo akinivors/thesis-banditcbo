@@ -44,7 +44,7 @@ import json
 import sys
 import importlib.util
 import numpy as np
-import hnswlib
+import faiss
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -107,9 +107,7 @@ def eval_estimator_accuracy(
     N = len(embeddings)
     # We don't need the index for accuracy — just use pre-filter runner without index
     # Actually we need an index object. Load it.
-    index = hnswlib.Index(space="cosine", dim=embeddings.shape[1])
-    index.load_index(str(HNSW_INDEX), max_elements=N)
-    index.set_ef(HNSW_EF_SEARCH)
+    index = faiss.read_index(str(HNSW_INDEX))
 
     runner = BanditCBORunner(embeddings, index, N, mode="softmax")
 

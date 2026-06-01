@@ -19,7 +19,7 @@ CLEAN_JSONL   = DATA_DIR / "products_100k.jsonl"       # unused in 671K pipeline
 METADATA_CSV  = DATA_DIR / "metadata_671k.csv"
 EMBEDDINGS_NPY= DATA_DIR / "electronics_vectors.npy"
 GROUND_TRUTH  = DATA_DIR / "ground_truth.json"
-HNSW_INDEX    = DATA_DIR / "hnsw_index.bin"
+HNSW_INDEX    = DATA_DIR / "hnsw_index.faiss"
 
 BASELINE_RESULTS = RESULTS_DIR / "baselines_results.json"
 BANDIT_RESULTS   = RESULTS_DIR / "bandit_results.json"
@@ -45,8 +45,12 @@ EMBEDDING_DEVICE   = "cpu"     # set to "cuda" if you have a GPU
 # ── HNSW Index Parameters ──────────────────────────────────────────────────
 HNSW_M          = 32           # number of bi-directional links per node
 HNSW_EF_CONSTR  = 200          # ef during index construction (higher = better quality)
-HNSW_EF_SEARCH  = 128          # ef during search (higher = better recall)
+HNSW_EF_SEARCH  = 128          # ef during search (legacy; per-query ef now computed dynamically)
 HNSW_SPACE      = "cosine"     # distance metric: "cosine" or "l2"
+
+# ef inflation bounds for FAISS IDSelectorBitmap and post-filter searches
+EF_QUALITY      = 512          # minimum efSearch to preserve graph traversal accuracy
+EF_MAX          = 8192         # hard ceiling to bound worst-case latency
 
 # Top-K neighbours to retrieve
 K = 10
@@ -104,7 +108,11 @@ ALPHA_0             = 0.3      # initial TD learning rate
 ALPHA_MIN           = 0.01     # minimum learning rate (non-stationarity floor)
 LR_DECAY_RATE       = 0.01     # per-visit learning rate decay constant
 R_TARGET            = 0.95     # recall SLA target
-L_MAX_MS            = 500.0    # latency SLA ceiling (ms) — set to your hardware's p99 baseline
+L_MAX_MS            = 100.0    # latency SLA ceiling (ms) — hardware p99 baseline
+                               # NOTE: Must be commensurate with actual latency range (2–84 ms).
+                               # At 100 ms the reward term 1−lat/100 spans 0.16–0.98, giving
+                               # the optimizer a meaningful latency gradient.  At 500 ms that
+                               # range collapses to 0.83–0.996, making latency nearly invisible.
 BETA                = 10       # Soft Cliff SLA penalty exponent
 
 # ── Benchmark Parameters ───────────────────────────────────────────────────

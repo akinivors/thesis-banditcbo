@@ -32,7 +32,7 @@ import sys
 import importlib.util
 import numpy as np
 import pandas as pd
-import hnswlib
+import faiss
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -206,7 +206,7 @@ def load_bandit_runner():
 
 def train_and_dump_qtable(
     embeddings: np.ndarray,
-    index: hnswlib.Index,
+    index,
     gt_queries: list[dict],
     mode: str = "softmax",
     n_cycles: int = 10,
@@ -392,9 +392,7 @@ def main():
         gt_queries = json.load(f)
 
     print("Loading HNSW index ...")
-    index = hnswlib.Index(space="cosine", dim=embeddings.shape[1])
-    index.load_index(str(HNSW_INDEX), max_elements=N)
-    index.set_ef(HNSW_EF_SEARCH)
+    index = faiss.read_index(str(HNSW_INDEX))
 
     all_qtables = {}
     for mode in ["softmax", "epsilon_greedy"]:

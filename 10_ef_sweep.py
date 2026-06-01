@@ -30,7 +30,7 @@ import json
 import time
 import numpy as np
 import pandas as pd
-import hnswlib
+import faiss
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -66,20 +66,23 @@ def recall_at_k(retrieved: list[int], true_neighbors: list[int], k: int) -> floa
 
 
 def run_post_filter_ef(
-    index: hnswlib.Index,
+    index,
     query_vec: np.ndarray,
     cand_set: set,
     k: int,
     ef: int,
 ) -> tuple[list[int], float]:
     """Post-filter with a specific ef value.  Returns (retrieved, latency_ms)."""
-    index.set_ef(ef)
+    N = index.ntotal
+    search_k = min(ef, N)
+    params = faiss.SearchParametersHNSW()
+    params.efSearch = ef
+    qv = np.ascontiguousarray(query_vec.reshape(1, -1).astype(np.float32))
     t0 = time.perf_counter()
-    n_req = min(ef, index.get_current_count())
-    labels, _ = index.knn_query(query_vec.reshape(1, -1), k=n_req)
-    labels    = labels[0]
-    retrieved = [int(lbl) for lbl in labels if int(lbl) in cand_set][:k]
-    latency   = (time.perf_counter() - t0) * 1000.0
+    D, I = index.search(qv, search_k, params=params)
+    t1 = time.perf_counter()
+    retrieved = [int(i) for i in I[0] if i >= 0 and int(i) in cand_set][:k]
+    latency   = (t1 - t0) * 1000.0
     return retrieved, latency
 
 
@@ -114,10 +117,9 @@ def main():
         zone_counts[q.get("zone", "?")] += 1
     print(f"  Zone breakdown: {dict(zone_counts)}")
 
-    print("Loading HNSW index ...")
-    index = hnswlib.Index(space="cosine", dim=embeddings.shape[1])
-    index.load_index(str(HNSW_INDEX), max_elements=N)
-    print(f"  Index loaded. Elements: {N:,}")
+    print("Loading FAISS HNSW index ...")
+    index = faiss.read_index(str(HNSW_INDEX))
+    print(f"  Index loaded. ntotal={index.ntotal:,}")
 
     # ── Sample queries per zone ────────────────────────────────────────────────
     zones = ["rare", "medium", "common"]

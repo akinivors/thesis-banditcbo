@@ -43,7 +43,7 @@ import json
 import sys
 import importlib.util
 import numpy as np
-import hnswlib
+import faiss
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -566,9 +566,7 @@ def main():
     print(f"  {len(gt_queries)} queries")
 
     print("Loading HNSW index ...")
-    index = hnswlib.Index(space="cosine", dim=embeddings.shape[1])
-    index.load_index(str(HNSW_INDEX), max_elements=N)
-    index.set_ef(HNSW_EF_SEARCH)
+    index = faiss.read_index(str(HNSW_INDEX))
     print(f"  Index loaded.")
 
     BanditCBORunner, BanditCBO, QTable = load_bandit_class()

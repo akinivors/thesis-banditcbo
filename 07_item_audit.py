@@ -44,7 +44,7 @@ import time
 import random
 import numpy as np
 import pandas as pd
-import hnswlib
+import faiss
 from pathlib import Path
 from collections import defaultdict
 from tqdm import tqdm
@@ -96,25 +96,24 @@ def exact_knn_with_sims(
 
 
 def post_filter_run(
-    index: hnswlib.Index,
+    index,
     query_vec: np.ndarray,
     candidate_set: set[int],
     k: int,
     embeddings: np.ndarray,
 ) -> tuple[list[int], list[float], float]:
     """Returns (indices, sims, latency_ms)."""
-    EF_QUALITY = 512
-    N_corpus = index.get_current_count()
-    sel = len(candidate_set) / N_corpus if N_corpus > 0 else 1.0
+    N = index.ntotal
+    sel = len(candidate_set) / N if N > 0 else 1.0
     sel = max(sel, 1e-6)
-    ef_for_filter = int(3.0 * k / sel)
-    effective_ef  = max(EF_QUALITY, ef_for_filter)
-    effective_ef  = min(effective_ef, 2048)
-    index.set_ef(effective_ef)
+    ef = min(max(512, int(3.0 * k / sel)), 8192)
+    params = faiss.SearchParametersHNSW()
+    params.efSearch = ef
+    qv = np.ascontiguousarray(query_vec.reshape(1, -1).astype(np.float32))
     t0 = time.perf_counter()
-    labels, _ = index.knn_query(query_vec, k=min(effective_ef, index.get_current_count()))
+    D, I = index.search(qv, min(ef, N), params=params)
     t1 = time.perf_counter()
-    filtered = [int(l) for l in labels[0] if int(l) in candidate_set][:k]
+    filtered = [int(i) for i in I[0] if i >= 0 and int(i) in candidate_set][:k]
     sims = [float(embeddings[idx] @ query_vec) for idx in filtered]
     return filtered, sims, (t1 - t0) * 1000.0
 
@@ -144,22 +143,28 @@ def pre_filter_run(
 
 
 def bitmap_filter_run(
-    index: hnswlib.Index,
+    index,
     query_vec: np.ndarray,
-    candidate_set: set[int],
+    candidate_idxs: np.ndarray,
     k: int,
-    ef: int,
+    selectivity: float,
     embeddings: np.ndarray,
 ) -> tuple[list[int], list[float], float]:
-    """Returns (indices, sims, latency_ms)."""
-    index.set_ef(ef)
+    """Returns (indices, sims, latency_ms) using FAISS IDSelectorBitmap."""
+    N = index.ntotal
+    bool_mask = np.zeros(N, dtype=np.uint8)
+    bool_mask[candidate_idxs] = 1
+    bm = np.packbits(bool_mask, bitorder='little')
+    sel_obj = faiss.IDSelectorBitmap(N, faiss.swig_ptr(bm))
+    ef = min(max(512, int(3.0 * k / max(selectivity, 1e-6))), 8192)
+    params = faiss.SearchParametersHNSW()
+    params.efSearch = ef
+    params.sel = sel_obj
+    qv = np.ascontiguousarray(query_vec.reshape(1, -1).astype(np.float32))
     t0 = time.perf_counter()
-    labels, _ = index.knn_query(
-        query_vec, k=k,
-        filter=lambda idx: idx in candidate_set,
-    )
+    D, I = index.search(qv, k, params=params)
     t1 = time.perf_counter()
-    indices = [int(l) for l in labels[0]]
+    indices = [int(i) for i in I[0] if i >= 0]
     sims    = [float(embeddings[idx] @ query_vec) for idx in indices]
     return indices, sims, (t1 - t0) * 1000.0
 
@@ -346,11 +351,8 @@ def main():
     print(f"  {len(existing_query_idxs)} existing query items → will exclude from audit")
 
     print("Loading HNSW index ...")
-    space = "ip" if HNSW_SPACE == "cosine" else "l2"
-    index = hnswlib.Index(space=space, dim=EMBEDDING_DIM)
-    index.load_index(str(HNSW_INDEX), max_elements=N)
-    index.set_ef(HNSW_EF_SEARCH)
-    print(f"  Index loaded. Elements: {index.get_current_count():,}")
+    index = faiss.read_index(str(HNSW_INDEX))
+    print(f"  Index loaded. ntotal={index.ntotal:,}")
 
     # ── Build filter pools per zone (single-column, same as GT script) ────────
     print("\nBuilding filter pools ...")
@@ -528,9 +530,9 @@ def main():
             "post_filter", po_idx, po_sims, po_lat,
             true_neighbor_set, true_nbrs, meta, filter_col, filter_value, K)
 
-        # 3. Bitmap
+        # 3. Bitmap pre-filter (FAISS IDSelectorBitmap)
         bm_idx, bm_sims, bm_lat = bitmap_filter_run(
-            index, query_vec, candidate_set, K, HNSW_EF_SEARCH, embeddings)
+            index, query_vec, cand_idxs, K, selectivity, embeddings)
         strategy_blocks["bitmap"] = build_strategy_block(
             "bitmap", bm_idx, bm_sims, bm_lat,
             true_neighbor_set, true_nbrs, meta, filter_col, filter_value, K)
